@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_recode_age_quart",
+  "source_file": "Analyse des arrestations de New York _SAS.sas",
+  "source_blob_sha": "8dc25bf2fab3ff1e5a41ba87f44bf594e3521a8f",
+  "source_commit": "7221ec2c08dca90a3aea10a32a33c7364181a805",
+  "notes": "Question 3 of the assignment: the Temp -> Temp2 recoding DATA step -- MONTH/DAY extraction, Quart_jour AM/PM indicator from HOUR(time), the Frisked/Searched/FS/Arme 0/1 indicator flags, the 7-bucket Age_cat classification (including a missing-age bucket), and the exclusion of rows with unset or '(null)' Race -- copied unmodified from the source script. Input Temp is 21 inline DATALINES rows built from the repo's own Data.xlsx column names/values (one row carries Race='(null)', matching the sentinel the original script's comment calls out, to exercise the delete branch); SAS date/time values are computed correctly (SAS dates are days since 1960-01-01, times are seconds since midnight) rather than reusing Excel's own serial conventions."
+}

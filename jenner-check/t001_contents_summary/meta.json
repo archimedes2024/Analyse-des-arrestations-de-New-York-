@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_contents_summary",
+  "source_file": "Analyse des arrestations de New York _SAS.sas",
+  "source_blob_sha": "8dc25bf2fab3ff1e5a41ba87f44bf594e3521a8f",
+  "source_commit": "7221ec2c08dca90a3aea10a32a33c7364181a805",
+  "notes": "Question 1 of the assignment: KEEP the 11 analysis columns from devoir.Data, then PROC CONTENTS + PROC SQL count + PROC CONTENTS OUT=/PROC PRINT to report row/column counts and variable types. Original reads devoir.Data via a hardcoded Windows LIBNAME; here the same 11 real NYPD stop-and-frisk columns (names taken from the repo's own Data.xlsx header row) are supplied as 20 inline DATALINES rows sampled from the real file's early records, so the PROC steps run against real column names/types unmodified."
+}

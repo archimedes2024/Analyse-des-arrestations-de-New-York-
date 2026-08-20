@@ -1,0 +1,15 @@
+{
+  "_captured_at": "2026-08-20T15:22:00Z",
+  "_captured_run_id": "r_87b273e002ba4c4293156df12442c126",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Read 21 rows from DATALINES.",
+    "NOTE: Wrote Temp (21 rows, 11 columns).",
+    "NOTE: Read 21 rows from Temp.",
+    "NOTE: Wrote Temp2 (20 rows, 15 columns).",
+    "NOTE: PROC PRINT completed: 10 observations printed, 15 variables"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

@@ -1,0 +1,13 @@
+{
+  "_captured_at": "2026-08-20T15:26:00Z",
+  "_captured_run_id": "r_26f92ebae67a4c2d900a452d885f62ad",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote Temp (20 rows, 11 columns).",
+    "NOTE: Wrote Temp2 (20 rows, 15 columns).",
+    "NOTE: PROC MEANS statement used."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

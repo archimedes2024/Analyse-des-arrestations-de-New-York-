@@ -1,0 +1,43 @@
+
+PROC CONTENTS
+-------------------------------------------------------------------------------
+
+Data Set Name: data
+Observations:  20
+Variables:     11
+
+Variables (in alphabetical order):
+
+  #  Variable                     Type    Len  Format     Label
+---  ---------------------------  ----  -----  ---------  -----
+  1  FRISKED_FLAG                 Char      8             
+  2  SEARCHED_FLAG                Char      8             
+  3  STOP_DURATION_MINUTES         Num      8             
+  4  STOP_FRISK_DATE               Num      8  YYMMDD10.  
+  5  STOP_FRISK_TIME               Num      8  TIME8.     
+  6  STOP_ID                       Num      8             
+  7  SUSPECTED_CRIME_DESCRIPTION  Char      8             
+  8  SUSPECT_RACE_DESCRIPTION     Char     20             
+  9  SUSPECT_REPORTED_AGE          Num      8             
+ 10  SUSPECT_SEX                  Char      8             
+ 11  WEAPON_FOUND_FLAG            Char      8             
+
+-------------------------------------------------------------------------------
+
+TotalObservations
+-----------------
+               20
+
+  Obs                         NAME  TYPE  LENGTH
+    1  FRISKED_FLAG                    2       8
+    2  SEARCHED_FLAG                   2       8
+    3  STOP_DURATION_MINUTES           1       8
+    4  STOP_FRISK_DATE                 1       8
+    5  STOP_FRISK_TIME                 1       8
+    6  STOP_ID                         1       8
+    7  SUSPECTED_CRIME_DESCRIPTION     2       8
+    8  SUSPECT_RACE_DESCRIPTION        2      20
+    9  SUSPECT_REPORTED_AGE            1       8
+   10  SUSPECT_SEX                     2       8
+   11  WEAPON_FOUND_FLAG               2       8
+
