@@ -1,0 +1,45 @@
+                                              Le nombre de femmes arretees
+
+                                                   The FREQ Procedure
+
+SUSPECT_SEX    Frequency
+-------------------------
+FEMALE                 7
+                                      Le nombre d'arrestations par race identifiee
+
+                                                   The FREQ Procedure
+
+Race              Frequency
+----------------------------
+BLACK                    12
+BLACK_HISPANIC            3
+WHITE                     3
+WHITE_HISPANIC            2
+                                        Le nombre total d'arrestations par mois
+
+                                                   The FREQ Procedure
+
+Mois    Frequency
+------------------
+1              15
+2               5
+                           La duree moyenne d'une arrestation (en minutes) par quart de jour
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : STOP_DURATION_MINUTES
+
+                                                            N
+                                            Quart_jour    Obs           Mean
+                                            --------------------------------
+                                            AM             15      5.8000000
+                                            PM              5      6.0000000
+                                            --------------------------------
+
+                     La frequence des arrestations reliee aux suspicions de detention d'arme (CPW)
+
+                                                   The FREQ Procedure
+
+SUSPECTED_CRIME_DESCRIPTION    Frequency
+-----------------------------------------
+CPW                                   15

@@ -1,0 +1,25 @@
+
+PROC CONTENTS
+-------------------------------------------------------------------------------
+
+Data Set Name: Temp3
+Observations:  15
+Variables:     2
+
+Variables (in alphabetical order):
+
+  #  Variable  Type    Len  Format  Label
+---  --------  ----  -----  ------  -----
+  1  District  Char     13          
+  2  STOP_ID    Num      8          
+
+-------------------------------------------------------------------------------
+
+
+  Obs       District  Nombre_dArrestations  Pourcentage_au_Total
+    1  BRONX                             5                33.33%
+    2  BROOKLYN                          4                26.67%
+    3  MANHATTAN                         3                20.00%
+    4  QUEENS                            2                13.33%
+    5  STATEN ISLAND                     1                 6.67%
+

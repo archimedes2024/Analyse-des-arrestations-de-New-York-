@@ -1,0 +1,100 @@
+/* Adapted from "Analyse des arrestations de New York _SAS.sas" (Question 3).
+   Original starts from Temp (subset of devoir.Data). Here Temp is built inline
+   from the same 11 real NYPD stop-and-frisk columns (sampled from the repo's
+   own Data.xlsx), and the recoding DATA step below -- Mois/Jour/Date/Heure
+   extraction, the Quart_jour AM/PM indicator, the Frisked/Searched/FS/Arme
+   flags, the Age_cat bucketing, and the missing-Race exclusion -- is copied
+   unmodified from the source script. */
+
+DATA Temp;
+	INPUT STOP_ID STOP_FRISK_DATE STOP_FRISK_TIME STOP_DURATION_MINUTES
+		  SUSPECTED_CRIME_DESCRIPTION $ FRISKED_FLAG $ SEARCHED_FLAG $
+		  WEAPON_FOUND_FLAG $ SUSPECT_REPORTED_AGE SUSPECT_SEX $
+		  SUSPECT_RACE_DESCRIPTION $ 20.;
+	FORMAT STOP_FRISK_DATE yymmdd10. STOP_FRISK_TIME time8.;
+	DATALINES;
+1 22646 31200 4 CPW Y Y Y 21 MALE BLACK
+2 22646 12300 1 CPW Y Y Y 25 MALE BLACK
+3 22646 1140 1 CPW N Y Y 15 MALE BLACK
+4 22646 10800 10 ASSAULT N N N 34 MALE BLACK_HISPANIC
+5 22646 10800 10 ASSAULT N N N 28 MALE WHITE
+6 22646 37800 40 CPW Y N N 30 MALE BLACK
+7 22646 43200 8 MENACING N N N 50 MALE BLACK
+8 22646 4740 1 CPW Y N N 30 MALE WHITE_HISPANIC
+9 22646 2340 1 CPW Y N N 18 MALE BLACK
+10 22646 12300 1 CPW Y N N 30 MALE BLACK
+11 22646 16980 2 CPW Y Y Y 27 MALE BLACK_HISPANIC
+12 22646 5700 5 CPW N Y Y 23 MALE WHITE_HISPANIC
+13 22646 2760 1 CPW Y N N 18 MALE BLACK
+14 22646 1320 1 CPW Y Y Y 30 MALE BLACK
+15 22646 77820 1 CPW Y Y Y . MALE BLACK
+16 22647 28800 6 CPW Y N N 22 FEMALE WHITE
+17 22647 39600 3 ROBBERY N N N 41 FEMALE BLACK
+18 22647 50400 12 CPW Y Y N 19 MALE BLACK_HISPANIC
+19 22647 61200 2 CPW N N N 65 MALE WHITE
+20 22647 72000 7 ASSAULT Y N N 33 FEMALE BLACK
+21 22647 79200 15 CPW N N N 44 MALE (null)
+;
+RUN;
+
+DATA Temp2(DROP=STOP_FRISK_DATE STOP_FRISK_TIME FRISKED_FLAG SEARCHED_FLAG FRISKED_FLAG
+				WEAPON_FOUND_FLAG SUSPECT_REPORTED_AGE);  /*conserver les variables recodeees seuelement*/
+    SET Temp(RENAME=(SUSPECT_RACE_DESCRIPTION=Race));   /*renommer SUSPECT_RACE_DESCRIPTION comme Race, mais dans
+														la table on voit SUSPECT_RACE_DESCRIPTION qui est le label*/
+    	/* a. Le Mois de l'arrestation
+		   le Jour de l'arrestation,
+	       la Date de l'arrestation (format de date applique yymmdd10.)
+	       et l'heure de l'arrestation */
+
+		/* Extraction du mois, du jour et de la date d'arrestation */
+	    Mois = MONTH(STOP_FRISK_DATE);
+	    Jour = DAY(STOP_FRISK_DATE);
+	    Date = STOP_FRISK_DATE;
+	    Heure = STOP_FRISK_TIME;
+
+	    /* Application du format de date yymmdd10. a la variable Arrest_Date */
+	    FORMAT Date yymmdd10. Heure time8.;
+
+
+		/*b. Une variable categorielle Quart_jour qui prend la valeur
+		"AM" si l'arrestation est effectuee avant midi,
+		"PM" sinon.*/
+
+		LENGTH Quart_jour $ 2;
+		IF HOUR(STOP_FRISK_TIME) < 12 THEN Quart_jour = 'AM';
+	    ELSE Quart_jour = 'PM';
+
+
+		/*c. Trois variables indicatrices Frisked, Searched, FS et Arme*/
+		IF FRISKED_FLAG = 'Y' THEN Frisked = 1;
+			ELSE Frisked = 0;
+		IF SEARCHED_FLAG = 'Y' THEN Searched = 1;
+			ELSE Searched = 0;
+		IF FRISKED_FLAG = 'Y' & SEARCHED_FLAG = 'Y' then FS = 1;
+			ELSE FS = 0;
+		IF WEAPON_FOUND_FLAG = 'Y' THEN Arme = 1;
+			ELSE Arme = 0;
+
+		/*d. tranche d'age Age_cat*/
+	    IF SUSPECT_REPORTED_AGE = . THEN Age_cat = '0'; /* Valeur manquante */
+	    ELSE IF SUSPECT_REPORTED_AGE <= 10 THEN Age_cat = '1';
+	    ELSE IF SUSPECT_REPORTED_AGE <= 20 THEN Age_cat = '2';
+	    ELSE IF SUSPECT_REPORTED_AGE <= 30 THEN Age_cat = '3';
+	    ELSE IF SUSPECT_REPORTED_AGE <= 40 THEN Age_cat = '4';
+	    ELSE IF SUSPECT_REPORTED_AGE <= 50 THEN Age_cat = '5';
+	    ELSE IF SUSPECT_REPORTED_AGE <= 60 THEN Age_cat = '6';
+	    ELSE Age_cat = "7"; /* Plus de 60 ans */
+
+
+		 /* Exclusion des observations avec SUSPECT_RACE_DESCRIPTION (rename=race) non renseignee */
+    	IF missing(Race) OR Race = '(null)' THEN delete;
+		LABEL  Date = "Date de l'arrestation" Race = "Race";
+
+RUN;
+
+PROC PRINT DATA=Temp2 (obs=10);
+RUN;
+
+PROC FREQ DATA=Temp2;
+	TABLES Quart_jour Age_cat / nocum nopercent;
+RUN;
